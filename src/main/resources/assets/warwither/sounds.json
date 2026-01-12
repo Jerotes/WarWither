@@ -1,0 +1,73 @@
+{
+  "war_wither_rush": {
+    "subtitle": "subtitle.warwither.war_wither_rush",
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "warwither:entities/war_wither/rush",
+        "volume": 1.0
+      }
+    ]
+  },
+  "war_wither_repeating": {
+    "subtitle": "subtitle.warwither.war_wither_repeating",
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "warwither:entities/war_wither/repeating",
+        "volume": 1.0
+      }
+    ]
+  },
+  "war_wither_waltz": {
+    "subtitle": "subtitle.warwither.war_wither_waltz",
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "warwither:entities/war_wither/waltz",
+        "volume": 1.0
+      }
+    ]
+  },
+  "war_wither_meteor": {
+    "subtitle": "subtitle.warwither.war_wither_meteor",
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "warwither:entities/war_wither/meteor",
+        "volume": 1.0
+      }
+    ]
+  },
+  "war_wither_bomb": {
+    "subtitle": "subtitle.warwither.war_wither_bomb",
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "warwither:entities/war_wither/bomb",
+        "volume": 1.0
+      }
+    ]
+  },
+  "war_wither_light": {
+    "subtitle": "subtitle.warwither.war_wither_light",
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "warwither:entities/war_wither/light",
+        "volume": 1.0
+      }
+    ]
+  },
+
+  "war_wither_music": {
+    "subtitle": "subtitle.warwither.war_wither_music",
+    "category": "music",
+    "sounds": [
+      {
+        "name": "warwither:music/boss/war_wither",
+        "volume": 1.0
+      }
+    ]
+  }
+}

@@ -394,12 +394,12 @@ public class WarWitherEntity extends WitherBoss implements BossEntity, JerotesEn
 				Vec3 velocity;
 
 				if (bl) {
-					// 从内向外扩散：粒子从中心开始，向外移动
+					//从内向外扩散
 					particlePos = playerPos;
 					Vec3 direction = new Vec3(offsetX, offsetY, offsetZ).normalize();
 					velocity = direction.scale(speed);
 				} else {
-					// 从外向内汇聚：粒子从球面开始，向中心移动
+					//从外向内汇聚
 					particlePos = playerPos.add(offsetX, offsetY, offsetZ);
 					Vec3 direction = playerPos.subtract(particlePos).normalize();
 					velocity = direction.scale(speed);

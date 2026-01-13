@@ -32,6 +32,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.util.Mth;
+import net.minecraft.util.RandomSource;
 import net.minecraft.util.TimeUtil;
 import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.BossEvent;
@@ -60,7 +61,6 @@ import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.entity.EntityTypeTest;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
@@ -97,9 +97,7 @@ public class WarWitherEntity extends WitherBoss implements BossEntity, JerotesEn
 	private static final EntityDataAccessor<Integer> LIGHT_LOCK_Z = SynchedEntityData.defineId(WarWitherEntity.class, EntityDataSerializers.INT);
 	private static final EntityDataAccessor<Boolean> IS_LEGEND = SynchedEntityData.defineId(WarWitherEntity.class, EntityDataSerializers.BOOLEAN);
 
-	private static final Predicate<LivingEntity> LIVING_ENTITY_SELECTOR = (entity) -> {
-		return entity.getMobType() != MobType.UNDEAD && entity.attackable();
-	};
+	private static final Predicate<LivingEntity> LIVING_ENTITY_SELECTOR = (entity) -> entity.getMobType() != MobType.UNDEAD && entity.attackable();
 	public WarWitherEntity(EntityType<? extends WitherBoss> type, Level level) {
 		super(type, level);
 		this.xpReward = 300;
@@ -203,7 +201,7 @@ public class WarWitherEntity extends WitherBoss implements BossEntity, JerotesEn
 		}
 	}
 
-	public static AttributeSupplier.Builder createAttributes() {
+	public static AttributeSupplier.@NotNull Builder createAttributes() {
 		AttributeSupplier.Builder builder = Mob.createMobAttributes();
 		builder = builder.add(Attributes.MAX_HEALTH, 600);
 		builder = builder.add(Attributes.ATTACK_DAMAGE, 20);
@@ -290,9 +288,9 @@ public class WarWitherEntity extends WitherBoss implements BossEntity, JerotesEn
 				return super.canContinueToUse();
 			}
 		});
-		this.targetSelector.addGoal(1, new HurtByTargetGoal(this, new Class[0]));
+		this.targetSelector.addGoal(1, new HurtByTargetGoal(this));
 		this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, LivingEntity.class, 0, false, false, LIVING_ENTITY_SELECTOR));
-		this.targetSelector.addGoal(4, new ResetUniversalAngerTargetGoal<WarWitherEntity>(this, false));
+		this.targetSelector.addGoal(4, new ResetUniversalAngerTargetGoal<>(this, false));
 	}
 	class WitherDoNothingGoal extends Goal {
 		public WitherDoNothingGoal() {
@@ -303,7 +301,7 @@ public class WarWitherEntity extends WitherBoss implements BossEntity, JerotesEn
 		}
 	}
 
-	public void performRangedAttack(LivingEntity livingEntity, float f) {
+	public void performRangedAttack(@NotNull LivingEntity livingEntity, float f) {
 		if (!specialAction()) {
 			super.performRangedAttack(livingEntity, f);
 		}
@@ -349,7 +347,7 @@ public class WarWitherEntity extends WitherBoss implements BossEntity, JerotesEn
 		} else {
 			aabb = this.getBoundingBox();
 		}
-		AABB aabb1 = aabb.inflate(Math.sqrt((double)2.04F) - (double)0.6F, 0.0D, Math.sqrt((double)2.04F) - (double)0.6F);
+		AABB aabb1 = aabb.inflate(Math.sqrt(2.04F) - (double)0.6F, 0.0D, Math.sqrt(2.04F) - (double)0.6F);
 		return aabb1.inflate(0.85d, 0.85d, 0.85d);
 	}
 	@Override
@@ -554,7 +552,7 @@ public class WarWitherEntity extends WitherBoss implements BossEntity, JerotesEn
 		return this.isLegend() || hasPercentageDamage() && hasDamageCap() && hasDamageCooldownTick();
 	}
 	@Override
-	public void addAdditionalSaveData(CompoundTag compoundTag) {
+	public void addAdditionalSaveData(@NotNull CompoundTag compoundTag) {
 		super.addAdditionalSaveData(compoundTag);
 		compoundTag.putBoolean("IsLegend", this.isLegend());
 		compoundTag.putInt("SpellLevel", this.spellLevel);
@@ -582,7 +580,7 @@ public class WarWitherEntity extends WitherBoss implements BossEntity, JerotesEn
 		this.addPersistentAngerSaveData(compoundTag);
 	}
 	@Override
-	public void readAdditionalSaveData(CompoundTag compoundTag) {
+	public void readAdditionalSaveData(@NotNull CompoundTag compoundTag) {
 		super.readAdditionalSaveData(compoundTag);
 		this.spellLevel = compoundTag.getInt("SpellLevel");
 		this.firstHalfHealthDone = compoundTag.getBoolean("FirstHalfHealthDone");
@@ -826,25 +824,7 @@ public class WarWitherEntity extends WitherBoss implements BossEntity, JerotesEn
 			}
 			//粒子
 			if (this.getSpellUseTick() > 0) {
-				SimpleParticleType simpleParticleType = ParticleTypes.SOUL;
-				if (this.getSpellType() == 1) {
-					simpleParticleType = ParticleTypes.SMOKE;
-				}
-				if (this.getSpellType() == 2) {
-					simpleParticleType = ParticleTypes.CRIT;
-				}
-				if (this.getSpellType() == 3) {
-					simpleParticleType = ParticleTypes.CRIMSON_SPORE;
-				}
-				if (this.getSpellType() == 4) {
-					simpleParticleType = ParticleTypes.WITCH;
-				}
-				if (this.getSpellType() == 5) {
-					simpleParticleType = ParticleTypes.ELECTRIC_SPARK;
-				}
-				if (this.getSpellType() == 6) {
-					simpleParticleType = ParticleTypes.REVERSE_PORTAL;
-				}
+				SimpleParticleType simpleParticleType = getSimpleParticleType();
 				this.sendWarWitherParticles(simpleParticleType);
 			}
 			if (this.getSpellUseTick() == 0) {
@@ -1160,7 +1140,7 @@ public class WarWitherEntity extends WitherBoss implements BossEntity, JerotesEn
 							if (this.level() instanceof ServerLevel serverLevel) {
 								Vec3 vec31 = this.getEyePosition();
 								Vec3 vec32 = this.getTarget().getEyePosition().subtract(vec31);
-								Vec3 vec33 = vec32.normalize();
+                                Vec3 vec33 = vec32.normalize();
 								for (int i = 1; i < Mth.floor(vec32.length()) * 6 + 1; ++i) {
 									Vec3 vec34 = vec31.add(vec33.scale(i / 6f));
 									serverLevel.sendParticles(ParticleTypes.PORTAL, vec34.x, vec34.y, vec34.z, 1, 0.0, 0.0, 0.0, 0.0);
@@ -1224,6 +1204,30 @@ public class WarWitherEntity extends WitherBoss implements BossEntity, JerotesEn
 			}
 		}
 	}
+
+	private @NotNull SimpleParticleType getSimpleParticleType() {
+		SimpleParticleType simpleParticleType = ParticleTypes.SOUL;
+		if (this.getSpellType() == 1) {
+			simpleParticleType = ParticleTypes.SMOKE;
+		}
+		if (this.getSpellType() == 2) {
+			simpleParticleType = ParticleTypes.CRIT;
+		}
+		if (this.getSpellType() == 3) {
+			simpleParticleType = ParticleTypes.CRIMSON_SPORE;
+		}
+		if (this.getSpellType() == 4) {
+			simpleParticleType = ParticleTypes.WITCH;
+		}
+		if (this.getSpellType() == 5) {
+			simpleParticleType = ParticleTypes.ELECTRIC_SPARK;
+		}
+		if (this.getSpellType() == 6) {
+			simpleParticleType = ParticleTypes.REVERSE_PORTAL;
+		}
+		return simpleParticleType;
+	}
+
 	//前提
 	public boolean spellNeed(float min, float max, int time) {
 		return this.getSpellCooldown() <= 0 && !this.specialAction() && this.isAlive() && !this.isNoAi() && this.getInvulnerableTicks() <= 0 && this.getTarget() != null && this.getTarget().isAlive()
@@ -1231,7 +1235,7 @@ public class WarWitherEntity extends WitherBoss implements BossEntity, JerotesEn
 				&& this.getRandom().nextInt(time * 20) == 1;
 	}
 
-	public boolean RushAttack(boolean bl) {
+	public void RushAttack(boolean bl) {
 		if (this.level() instanceof ServerLevel serverLevel) {
 			for (int i = 0; i < 5; ++i) {
 				Vec3 vec3 = this.getDeltaMovement();
@@ -1292,9 +1296,8 @@ public class WarWitherEntity extends WitherBoss implements BossEntity, JerotesEn
 				}
 			}
 		}
-		return true;
 	}
-	public static boolean SummonWitherSkeleton(LivingEntity caster, LivingEntity target, int countMin, int countMax, int summonDistance, int spellLevelDistance) {
+	public static void SummonWitherSkeleton(LivingEntity caster, LivingEntity target, int countMin, int countMax, int summonDistance, int spellLevelDistance) {
 		if (caster.level() instanceof ServerLevel serverLevel) {
 			if (target != null) {
 				Vec3 vec3 = caster.getEyePosition();
@@ -1339,16 +1342,15 @@ public class WarWitherEntity extends WitherBoss implements BossEntity, JerotesEn
 			}
 			serverLevel.gameEvent(GameEvent.ENTITY_PLACE, new BlockPos((int) caster.getX(), (int) caster.getY(), (int) caster.getZ()), GameEvent.Context.of(caster));
 		}
-		return true;
 	}
-	public static boolean Meteor(LivingEntity caster, LivingEntity target, int countMin, int countMax, int summonDistance, int summonHeight) {
+	public static void Meteor(LivingEntity caster, LivingEntity target, int countMin, int countMax, int summonDistance, int summonHeight) {
 		if (caster.level() instanceof ServerLevel serverLevel) {
 			int count = countMin;
 			if (countMin < countMax) {
 				count = Main.randomReach(caster.getRandom(), countMin, countMax);
 			}
 			if (target == null) {
-				return false;
+				return;
 			}
 			for (int i = 0; i < count; ++i) {
 				//目标位置
@@ -1360,7 +1362,6 @@ public class WarWitherEntity extends WitherBoss implements BossEntity, JerotesEn
 			}
 			serverLevel.gameEvent(GameEvent.ENTITY_PLACE, new BlockPos((int) caster.getX(), (int) caster.getY(), (int) caster.getZ()), GameEvent.Context.of(caster));
 		}
-		return true;
 	}
 
 	@Override
@@ -1460,7 +1461,7 @@ public class WarWitherEntity extends WitherBoss implements BossEntity, JerotesEn
 
 	@Nullable
 	@Override
-	public SpawnGroupData finalizeSpawn(ServerLevelAccessor serverLevelAccessor, DifficultyInstance difficultyInstance, MobSpawnType mobSpawnType, @Nullable SpawnGroupData spawnGroupData, @Nullable CompoundTag compoundTag) {
+	public SpawnGroupData finalizeSpawn(@NotNull ServerLevelAccessor serverLevelAccessor, @NotNull DifficultyInstance difficultyInstance, @NotNull MobSpawnType mobSpawnType, @Nullable SpawnGroupData spawnGroupData, @Nullable CompoundTag compoundTag) {
 		if (OtherMainConfig.GenerateOpeningAnimationAll) {
 			this.makeInvulnerable();
 		}
@@ -1469,9 +1470,46 @@ public class WarWitherEntity extends WitherBoss implements BossEntity, JerotesEn
 	@Override
 	public void tickDeath() {
 		++this.deathTime;
+		if (this.deathTime == 5) {
+			for (int i = 0; i < 5; i++) {
+				this.sendWarWitherParticles(ParticleTypes.SOUL, true, 6.0f, 0.4f);
+			}
+			List<Player> list = this.level().getEntitiesOfClass(Player.class, this.getBoundingBox().inflate(6.0, 6.0, 6.0));
+			for (Player hurt : list) {
+				if (AttackFind.FindCanNotAttack(this, hurt)) continue;
+				double d = 0.0;
+				if (hurt.getAttribute(Attributes.KNOCKBACK_RESISTANCE) != null) {
+					d = Math.max(hurt.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE), 1.0);
+				}
+				double d2 = Math.max(0, 1 - d) + 0.3f;
+				if (!EntityAndItemFind.isNoSpecialKnockback(hurt.getType())) {
+					hurt.setDeltaMovement(hurt.getDeltaMovement().add(-(this.getX() - hurt.getX()) * 0.6 * (d2 + 0.3), -(this.getY() - hurt.getY()) * 0.6 * (d2 + 0.35) + 0.2f, -(this.getZ() - hurt.getZ()) * 0.6 * (d2 + 0.3)));
+				}
+			}
+		}
 		if (this.deathTime == 35) {
+
+			this.level().playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.GENERIC_EXPLODE, this.getSoundSource(), 10.0F, 0.5F);
 			if (this.level() instanceof ServerLevel serverLevel) {
-				serverLevel.explode(this, this.getX(), this.getEyeY(), this.getZ(), this.deathTime * 0.25f, false, Level.ExplosionInteraction.NONE);
+				for (int i = 0; i < 12; ++i) {
+					RandomSource random = RandomSource.create();
+					double d = random.nextGaussian() * 0.02;
+					double d2 = random.nextGaussian() * 0.02;
+					double d3 = random.nextGaussian() * 0.02;
+					float x = (float) this.getX((2.0 * random.nextDouble() - 1.0) * ((6.0 + random.nextDouble() * 2)));
+					float y = (float) this.getY((2.0 * random.nextDouble() - 1.0) * ((6.0 + random.nextDouble() * 2)));
+					float z = (float) this.getZ((2.0 * random.nextDouble() - 1.0) * ((6.0 + random.nextDouble() * 2)));
+					serverLevel.sendParticles(ParticleTypes.SOUL, x, y, z, 0, d, d2, d3, 0);
+					this.sendWarWitherParticles(ParticleTypes.SOUL, true, 8.0f, 0.4f);
+					this.sendWarWitherParticles(ParticleTypes.SOUL, true, 16.0f, 0.7f);
+				}
+			}
+			List<LivingEntity> list = this.level().getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(8.0, 8.0, 8.0));
+			for (LivingEntity hurt : list) {
+				if (AttackFind.FindCanNotAttack(this, hurt)) continue;
+				if (!this.hasLineOfSight(hurt)) continue;
+				DamageSource damageSource = AttackFind.findDamageType(this, DamageTypes.EXPLOSION, this);
+				hurt.hurt(damageSource, this.getMaxHealth() / 3 / (Math.max(1, (this.distanceTo(hurt)))));
 			}
 		}
 		if (this.deathTime >= 40 && !this.level().isClientSide() && !this.isRemoved()) {

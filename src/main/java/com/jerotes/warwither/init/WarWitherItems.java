@@ -12,6 +12,6 @@ import net.minecraftforge.registries.RegistryObject;
 
 public class WarWitherItems {
 	public static final DeferredRegister<Item> REGISTRY = DeferredRegister.create(ForgeRegistries.ITEMS, WarWither.MODID);
-	public static final RegistryObject<Item> WAR_WITHER_SPAWN_EGG = REGISTRY.register("war_wither_spawn_egg", () -> new ForgeSpawnEggItem(WarWitherEntityType.WAR_WITHER, 1315860, 5075616, new Item.Properties().rarity(Rarity.EPIC)));
+	public static final RegistryObject<Item> WAR_WITHER_SPAWN_EGG = REGISTRY.register("war_wither_spawn_egg", () -> new ForgeSpawnEggItem(WarWitherEntityType.WAR_WITHER, 0xffffff, 0xffffff, new Item.Properties().rarity(Rarity.EPIC)));
 	public static final RegistryObject<Item> MUSIC_DISC_WAR_WITHER = REGISTRY.register("music_disc_war_wither", () -> new RecordItem(1, WarWitherSounds.WAR_WITHER_MUSIC, new Item.Properties().fireResistant().stacksTo(1).rarity(Rarity.EPIC), 439));
 }

@@ -2,10 +2,8 @@ package com.jerotes.warwither.entity;
 
 import com.jerotes.jerotes.client.sound.BossMusicPlayer;
 import com.jerotes.jerotes.config.MainConfig;
-import com.jerotes.jerotes.entity.BossEntity;
-import com.jerotes.jerotes.entity.JerotesEntity;
 import com.jerotes.jerotes.entity.Mob.HumanEntity;
-import com.jerotes.jerotes.entity.SpellUseEntity;
+import com.jerotes.jerotes.entity.Interface.*;
 import com.jerotes.jerotes.event.JerotesBossEvent;
 import com.jerotes.jerotes.util.AttackFind;
 import com.jerotes.jerotes.util.EntityAndItemFind;

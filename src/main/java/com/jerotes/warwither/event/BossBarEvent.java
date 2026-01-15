@@ -1,6 +1,6 @@
 package com.jerotes.warwither.event;
 
-import com.jerotes.jerotes.entity.JerotesEntity;
+import com.jerotes.jerotes.entity.Interface.*;
 import com.jerotes.warwither.WarWither;
 import com.jerotes.warwither.client.config.OtherMainConfig;
 import com.jerotes.warwither.entity.WarWitherEntity;

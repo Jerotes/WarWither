@@ -13,7 +13,7 @@ import com.jerotes.jerotes.util.Main;
 import com.jerotes.warwither.client.config.OtherMainConfig;
 import com.jerotes.warwither.event.BossBarEvent;
 import com.jerotes.warwither.init.WarWitherParticleTypes;
-import com.jerotes.warwither.init.WarWitherSounds;
+import com.jerotes.warwither.init.WarWitherSoundEvents;
 import net.minecraft.commands.arguments.EntityAnchorArgument;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
@@ -320,7 +320,7 @@ public class WarWitherEntity extends WitherBoss implements BossEntity, JerotesEn
 		return false;
 	}
 	public SoundEvent getBossMusic() {
-		return WarWitherSounds.WAR_WITHER_MUSIC;
+		return WarWitherSoundEvents.WAR_WITHER_MUSIC;
 	}
 	@Override
 	public void knockback(double d, double d2, double d3) {
@@ -856,7 +856,7 @@ public class WarWitherEntity extends WitherBoss implements BossEntity, JerotesEn
 							this.setSpellType(1);
 						}
 						if (!this.isSilent()) {
-							this.level().playSound(null, this.getX(), this.getY(), this.getZ(), WarWitherSounds.WAR_WITHER_RUSH, this.getSoundSource(), 10.0f, 1.0f);
+							this.level().playSound(null, this.getX(), this.getY(), this.getZ(), WarWitherSoundEvents.WAR_WITHER_RUSH, this.getSoundSource(), 10.0f, 1.0f);
 						}
 						if (this.level() instanceof ServerLevel serverLevel) {
 							if (!this.isInvisible()) {
@@ -915,7 +915,7 @@ public class WarWitherEntity extends WitherBoss implements BossEntity, JerotesEn
 							this.setSpellType(2);
 						}
 						if (!this.isSilent()) {
-							this.level().playSound(null, this.getX(), this.getY(), this.getZ(), WarWitherSounds.WAR_WITHER_REPEATING, this.getSoundSource(), 10.0f, 1.0f);
+							this.level().playSound(null, this.getX(), this.getY(), this.getZ(), WarWitherSoundEvents.WAR_WITHER_REPEATING, this.getSoundSource(), 10.0f, 1.0f);
 						}
 						if (this.level() instanceof ServerLevel serverLevel) {
 							if (!this.isInvisible()) {
@@ -959,7 +959,7 @@ public class WarWitherEntity extends WitherBoss implements BossEntity, JerotesEn
 							this.setSpellType(3);
 						}
 						if (!this.isSilent()) {
-							this.level().playSound(null, this.getX(), this.getY(), this.getZ(), WarWitherSounds.WAR_WITHER_WALTZ, this.getSoundSource(), 10.0f, 1.0f);
+							this.level().playSound(null, this.getX(), this.getY(), this.getZ(), WarWitherSoundEvents.WAR_WITHER_WALTZ, this.getSoundSource(), 10.0f, 1.0f);
 						}
 						if (this.level() instanceof ServerLevel serverLevel) {
 							if (!this.isInvisible()) {
@@ -1012,7 +1012,7 @@ public class WarWitherEntity extends WitherBoss implements BossEntity, JerotesEn
 							this.setSpellType(4);
 						}
 						if (!this.isSilent()) {
-							this.level().playSound(null, this.getX(), this.getY(), this.getZ(), WarWitherSounds.WAR_WITHER_METEOR, this.getSoundSource(), 10.0f, 1.0f);
+							this.level().playSound(null, this.getX(), this.getY(), this.getZ(), WarWitherSoundEvents.WAR_WITHER_METEOR, this.getSoundSource(), 10.0f, 1.0f);
 						}
 						if (this.level() instanceof ServerLevel serverLevel) {
 							if (!this.isInvisible()) {
@@ -1049,7 +1049,7 @@ public class WarWitherEntity extends WitherBoss implements BossEntity, JerotesEn
 							this.setSpellType(5);
 						}
 						if (!this.isSilent()) {
-							this.level().playSound(null, this.getX(), this.getY(), this.getZ(), WarWitherSounds.WAR_WITHER_BOMB, this.getSoundSource(), 10.0f, 1.0f);
+							this.level().playSound(null, this.getX(), this.getY(), this.getZ(), WarWitherSoundEvents.WAR_WITHER_BOMB, this.getSoundSource(), 10.0f, 1.0f);
 						}
 						if (this.level() instanceof ServerLevel serverLevel) {
 							if (!this.isInvisible()) {
@@ -1097,7 +1097,7 @@ public class WarWitherEntity extends WitherBoss implements BossEntity, JerotesEn
 							this.setSpellType(6);
 						}
 						if (!this.isSilent()) {
-							this.level().playSound(null, this.getX(), this.getY(), this.getZ(), WarWitherSounds.WAR_WITHER_LIGHT, this.getSoundSource(), 10.0f, 1.0f);
+							this.level().playSound(null, this.getX(), this.getY(), this.getZ(), WarWitherSoundEvents.WAR_WITHER_LIGHT, this.getSoundSource(), 10.0f, 1.0f);
 						}
 						if (this.level() instanceof ServerLevel serverLevel) {
 							if (!this.isInvisible()) {

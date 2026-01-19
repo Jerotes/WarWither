@@ -12,7 +12,7 @@ import java.lang.reflect.Field;
 
 @SuppressWarnings("WeakerAccess")
 @Mod.EventBusSubscriber(modid = WarWither.MODID, bus = Mod.EventBusSubscriber.Bus.MOD)
-public class WarWitherSounds {
+public class WarWitherSoundEvents {
     public static final SoundEvent WAR_WITHER_RUSH = createSoundEvent("war_wither_rush");
     public static final SoundEvent WAR_WITHER_REPEATING = createSoundEvent("war_wither_repeating");
     public static final SoundEvent WAR_WITHER_WALTZ = createSoundEvent("war_wither_waltz");
@@ -30,7 +30,7 @@ public class WarWitherSounds {
     @SubscribeEvent
     public static void registerSoundEvents(final NewRegistryEvent event) {
         try {
-            for (Field f : WarWitherSounds.class.getFields()) {
+            for (Field f : WarWitherSoundEvents.class.getFields()) {
                 Object obj = f.get(null);
                 if (obj instanceof SoundEvent) {
                     ForgeRegistries.SOUND_EVENTS.register(((SoundEvent) obj).getLocation(), (SoundEvent) obj);

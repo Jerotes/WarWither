@@ -171,7 +171,7 @@ public class WarWitherEntity extends WitherBoss implements BossEntity, JerotesEn
 					list.removeIf(this::isAlliedTo);
 					for (LivingEntity hurt : list) {
 						if (AttackFind.FindCanNotAttack(this, hurt)) continue;
-						DamageSource damageSource = new DamageSource(this.level().registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DamageTypes.WITHER), this);
+						DamageSource damageSource = AttackFind.findDamageType(this, DamageTypes.WITHER, this);
 						boolean bl = hurt.hurt(damageSource, this.getMaxHealth() / 22 / 10);
 						if (bl) {
 							int i = 0;
@@ -1151,7 +1151,7 @@ public class WarWitherEntity extends WitherBoss implements BossEntity, JerotesEn
 					if (this.getLightUseTick() == 5) {
 						if (this.getTarget() != null && isWitherLightLocking(this.getTarget())) {
 							LivingEntity livingEntity = this.getTarget();
-							DamageSource damageSource = new DamageSource(this.level().registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DamageTypes.WITHER), this);
+							DamageSource damageSource = AttackFind.findDamageType(this, DamageTypes.WITHER, this);
 							livingEntity.hurt(damageSource, spellLevel * 8);
 							this.heal(spellLevel * 8);
 							if (!livingEntity.level().isClientSide()) {

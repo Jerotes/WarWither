@@ -21,7 +21,7 @@ import net.minecraftforge.registries.RegistryObject;
 public class WarWitherEntityType {
 	public static final DeferredRegister<EntityType<?>> REGISTRY = DeferredRegister.create(ForgeRegistries.ENTITY_TYPES, WarWither.MODID);
 	public static final RegistryObject<EntityType<WarWitherEntity>> WAR_WITHER = register("war_wither",
-			EntityType.Builder.<WarWitherEntity>of(WarWitherEntity::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(32).fireImmune().immuneTo(Blocks.WITHER_ROSE).setShouldReceiveVelocityUpdates(true)
+			EntityType.Builder.<WarWitherEntity>of(WarWitherEntity::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(32).fireImmune().immuneTo(Blocks.WITHER_ROSE)
 					.sized(0.9f, 3.5f));
 
 	private static <T extends Entity> RegistryObject<EntityType<T>> register(String registryname, EntityType.Builder<T> entityTypeBuilder) {

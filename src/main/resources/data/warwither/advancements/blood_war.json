@@ -1,5 +1,5 @@
 {
-  "parent": "minecraft:nether/summon_wither",
+  "parent": "jerotes:a_brand_new_world",
   "display": {
     "icon": {
       "item": "minecraft:nether_star"

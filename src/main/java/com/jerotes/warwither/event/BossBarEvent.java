@@ -45,7 +45,10 @@ public class BossBarEvent {
 			}
 			if (boss != null) {
 				Component bossDesc = null;
-				if (boss instanceof JerotesEntity jerotesEntity && jerotesEntity.isLegendary()) {
+				if (boss instanceof JerotesEntity jerotesEntity && jerotesEntity.isExalted()) {
+					bossDesc = Component.translatable("boss.jerotes.exalted");
+				}
+				else if (boss instanceof JerotesEntity jerotesEntity && jerotesEntity.isLegendary()) {
 					bossDesc = Component.translatable("boss.jerotes.legendary");
 				}
 				if (boss instanceof WarWitherEntity) {

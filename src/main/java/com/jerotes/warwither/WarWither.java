@@ -23,9 +23,7 @@ public class WarWither
     public WarWither() {
         final IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
         WarWitherItems.REGISTRY.register(modEventBus);
-        if (!ModList.get().isLoaded("grannysfarewellgift")) {
-            WarWitherTabs.REGISTRY.register(modEventBus);
-        }
+        WarWitherTabs.REGISTRY.register(modEventBus);
         WarWitherEntityType.REGISTRY.register(modEventBus);
         WarWitherParticleTypes.REGISTRY.register(modEventBus);
         ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, OtherMainConfig.COMMON_SPEC);

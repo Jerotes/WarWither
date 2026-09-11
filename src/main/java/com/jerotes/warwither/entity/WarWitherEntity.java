@@ -65,6 +65,7 @@ import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.scores.PlayerTeam;
+import net.minecraftforge.common.ForgeHooks;
 import net.minecraftforge.event.ForgeEventFactory;
 import org.jetbrains.annotations.NotNull;
 
@@ -884,6 +885,8 @@ public class WarWitherEntity extends WitherBoss implements BossEntity, JerotesEn
 										BlockState blockState = this.level().getBlockState(blockPos);
 										float block = blockState.getDestroySpeed(this.level(), blockPos);
 										if (block >= 50f || block < 0f || !blockState.canEntityDestroy(this.level(), blockPos, this)) continue;
+										if (!ForgeEventFactory.onEntityDestroyBlock(this, blockPos, blockState)) continue;
+										if (!ForgeHooks.canEntityDestroy(this.level(), blockPos, this)) continue;
 										if (!ForgeEventFactory.onEntityDestroyBlock(this, blockPos, blockState)) continue;
 										if ((blockState.is(BlockTags.REPLACEABLE_BY_TREES) || blockState.is(BlockTags.DIRT) || blockState.is(BlockTags.SCULK_REPLACEABLE) || blockState.is(BlockTags.STONE_ORE_REPLACEABLES)) && this.getRandom().nextFloat() > 0.05) {
 											bl = this.level().destroyBlock(blockPos, false, this) || bl;

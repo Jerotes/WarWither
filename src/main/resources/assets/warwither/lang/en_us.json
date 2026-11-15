@@ -16,5 +16,17 @@
   "subtitle.warwither.war_wither_bomb": "War Wither Wither Dynamite",
   "subtitle.warwither.war_wither_light": "War Wither Wither Illumination",
 
+  "spell.warwither.wither_skull": "War Wither Skull",
+  "spell.warwither.wither_skull.desc": "Release a War Wither Skull that deals Wither damage and causes an explosion, and drains health from slain creatures",
+  "spell.warwither.wither_skull.subcategory_0": "War Wither Skull destroys blocks",
+  "spell.warwither.wither_skull.subcategory_1": "War Wither Skull does not destroy blocks",
+  "spell.warwither.dangerous_wither_skull": "Dangerous War Wither Skull",
+  "spell.warwither.dangerous_wither_skull.desc": "Release a Dangerous War Wither Skull that deals Wither damage and causes an explosion, and drains health from slain creatures",
+  "spell.warwither.dangerous_wither_skull.subcategory_0": "Dangerous War Wither Skull destroys blocks",
+  "spell.warwither.dangerous_wither_skull.subcategory_1": "Dangerous War Wither Skull does not destroy blocks",
+
+  "subtitle.warwither.magic_wither_skull": "War Wither Skull",
+  "subtitle.warwither.magic_dangerous_wither_skull": "Dangerous War Wither Skull",
+
   "subtitle.warwither.war_wither_music": "The Planets, Op. 32 - I. Mars, the Bringer of War"
 }

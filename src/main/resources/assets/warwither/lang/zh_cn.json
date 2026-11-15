@@ -16,5 +16,17 @@
   "subtitle.warwither.war_wither_bomb": "战争凋灵：凋零炸药",
   "subtitle.warwither.war_wither_light": "战争凋灵：凋零光照",
 
+  "spell.warwither.wither_skull": "战争凋灵之首",
+  "spell.warwither.wither_skull.desc": "释放一道造成凋零伤害并产生爆炸的战争凋灵之首，并从被杀死的生物的身上汲取生命值",
+  "spell.warwither.wither_skull.subcategory_0": "战争凋灵之首破坏方块",
+  "spell.warwither.wither_skull.subcategory_1": "战争凋灵之首不会破坏方块",
+  "spell.warwither.dangerous_wither_skull": "危险战争凋灵之首",
+  "spell.warwither.dangerous_wither_skull.desc": "释放一道造成凋零伤害并产生爆炸的危险战争凋灵之首，并从被杀死的生物的身上汲取生命值",
+  "spell.warwither.dangerous_wither_skull.subcategory_0": "危险战争凋灵之首破坏方块",
+  "spell.warwither.dangerous_wither_skull.subcategory_1": "危险战争凋灵之首不会破坏方块",
+
+  "subtitle.warwither.magic_wither_skull": "战争凋灵之首",
+  "subtitle.warwither.magic_dangerous_wither_skull": "危险战争凋灵之首",
+
   "subtitle.warwither.war_wither_music": "The Planets, Op. 32 - I. Mars, the Bringer of War"
 }
